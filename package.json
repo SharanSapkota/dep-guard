@@ -1,0 +1,15 @@
+{
+  "name": "dep-guard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dependency safety check: a Claude Code plugin",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "lodash": "^4.17.4"
+  }
+}

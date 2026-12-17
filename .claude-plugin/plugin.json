@@ -1,0 +1,5 @@
+{
+  "name": "dep-guard",
+  "version": "0.1.0",
+  "description": "Checks npm, pip, uv and Poetry installs for vulnerabilities and malware reports before they run, and audits after package files change."
+}
