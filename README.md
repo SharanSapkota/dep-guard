@@ -2,6 +2,18 @@
 
 A Claude Code plugin that checks npm, pip, uv and Poetry packages before Claude installs them.
 
+![dep-guard blocking lodash@4.17.4](docs/blocked.png)
+
+## Install
+
+Inside Claude Code:
+
+    /plugin install dep-guard --marketplace SharanSapkota/dep-guard
+
+Needs Node 18 or later and Claude Code 2.1.295 or later. No npm packages to install.
+
+To turn it off, run `/plugin` inside Claude Code and disable dep-guard.
+
 ## What it does
 
 For a step-by-step tour of how it works and what every file does, see [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).
@@ -20,13 +32,6 @@ Before `npm install`, `i`, `add`, `update` or `ci`, before `pip install` or `pyt
 "Very new" means a package under 30 days old or a version under 3 days old.
 
 After `package.json` or `package-lock.json` changes, it runs `npm audit` and `npm outdated`. After a `requirements*.txt` file, `uv.lock`, `poetry.lock` or `pyproject.toml` changes, it checks the locked or exactly pinned versions against OSV and PyPI. Claude gets the results.
-
-## Use
-
-Needs Node 18 or later and Claude Code 2.1.295 or later. No npm packages to install.
-
-    claude --plugin-dir /path/to/dep-guard
-    npm test
 
 ## What it does NOT protect against
 
@@ -49,3 +54,14 @@ Needs Node 18 or later and Claude Code 2.1.295 or later. No npm packages to inst
 - For Python, the plugin may run `python3 --version`. It runs no other Python.
 - Successful lookups are cached for 1 hour, so a report filed in the last hour can be missed. Failures are not cached.
 - If the check before a command crashes, or `node` cannot be found, Claude's Bash, Edit and Write calls are blocked until you fix it or disable the plugin.
+
+## Develop and test
+
+    claude --plugin-dir /path/to/dep-guard
+    npm test
+
+There are 64 tests. None of them needs the internet.
+
+## License
+
+MIT
