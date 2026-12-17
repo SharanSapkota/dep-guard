@@ -1,0 +1,11 @@
+{
+  "name": "dep-guard-marketplace",
+  "owner": { "name": "Sharan Sapkota" },
+  "plugins": [
+    {
+      "name": "dep-guard",
+      "source": "./",
+      "description": "Checks npm/pip/uv/poetry installs for vulnerabilities and malware"
+    }
+  ]
+}
